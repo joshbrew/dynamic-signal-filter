@@ -1,0 +1,92 @@
+{
+  "name": "dynamic-signal-filter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Label events and artifacts, then detect or filter matches in recorded or live signal data using NCC, feature centroids and reference/FIR subtraction.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": [
+    "./dist/analysis/*worker.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./browser": {
+      "types": "./dist/analysis/browser.d.ts",
+      "import": "./dist/analysis/browser.js"
+    },
+    "./node": {
+      "types": "./dist/analysis/node.d.ts",
+      "import": "./dist/analysis/node.mjs"
+    },
+    "./processing": {
+      "types": "./dist/processing/index.d.ts",
+      "import": "./dist/processing/index.js"
+    },
+    "./source": {
+      "types": "./dist/core/source.d.ts",
+      "import": "./dist/core/source.js"
+    },
+    "./webgpu": {
+      "types": "./dist/analysis/webgpu.d.ts",
+      "import": "./dist/analysis/webgpu.js"
+    },
+    "./onnx": {
+      "types": "./dist/analysis/onnx.d.ts",
+      "import": "./dist/analysis/onnx.js"
+    },
+    "./analysis/event-node": "./dist/analysis/event-node.mjs",
+    "./analysis/signal-node": "./dist/analysis/signal-node.mjs",
+    "./analysis/*": {
+      "types": "./dist/analysis/*.d.ts",
+      "import": "./dist/analysis/*.js"
+    },
+    "./processing/*": {
+      "types": "./dist/processing/*.d.ts",
+      "import": "./dist/processing/*.js"
+    }
+  },
+  "files": [
+    "dist/index.js",
+    "dist/index.d.ts",
+    "dist/analysis",
+    "dist/processing",
+    "dist/core",
+    "*.md",
+    "docs/*.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build-analysis.mjs",
+    "build:lib": "node scripts/build-analysis.mjs --library",
+    "dev": "node scripts/events-demo.mjs",
+    "start": "node scripts/events-demo.mjs --no-build",
+    "test": "node scripts/test-analysis.mjs",
+    "check:pipeline": "node scripts/check-signal-pipeline.mjs",
+    "check:types": "tsc --ignoreConfig --noEmit --strict --skipLibCheck --module NodeNext --moduleResolution NodeNext --target ES2022 --lib ES2022,DOM tests/consumer-signal-pipeline.ts",
+    "data:fetch": "python scripts/fetch-empirical-ppg.py",
+    "data:prepare": "node scripts/prepare-empirical-ppg.mjs",
+    "bench:motion": "node scripts/benchmark-heart-rate-artifacts.mjs",
+    "bench:ppg": "node scripts/benchmark-empirical-ppg.mjs",
+    "bench:view": "node scripts/benchmark-empirical-performance.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2",
+    "uplot": "1.6.32",
+    "uplot-webgpu": "0.2.0"
+  },
+  "keywords": [
+    "signal-processing",
+    "time-series",
+    "template-matching",
+    "artifact-filtering",
+    "ppg",
+    "eeg",
+    "emg"
+  ]
+}

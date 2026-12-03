@@ -1,0 +1,11 @@
+{
+  "dataset": "PhysioNet PTT v1.1.0/s1_walk",
+  "checks": 20,
+  "uncachedAnalysisMedianMs": 24.14620000000002,
+  "cachedViewMedianMs": 0.035199999999917964,
+  "full60SecondAllAxesBytes": 198049,
+  "default30SecondCollapsedAxesBytes": 63025,
+  "payloadReductionPercent": 68.17706729142787,
+  "cachedViewNewScans": 0,
+  "scope": "Node CPU session microbenchmark. No download/JSON load, browser rendering or inter-thread transport timing included. Cache speedup applies to display-only changes; new incoming data still requires normal inference. Native samples and detector parameters are unchanged."
+}

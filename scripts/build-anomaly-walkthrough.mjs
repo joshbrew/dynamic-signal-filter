@@ -1,0 +1,12 @@
+import { build } from 'esbuild';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+const root = fileURLToPath(new URL('../', import.meta.url));
+const sourceApi = { name: 'analysis-source', setup(builder) { builder.onResolve({ filter: /^\.\.\/dist\/analysis\/index\.js$/ }, () => ({ path: join(root, 'src/analysis/index.ts') })); } };
+const worker = await build({ absWorkingDir: root, entryPoints: ['examples/anomaly-walkthrough-worker.js'], plugins: [sourceApi], bundle: true, format: 'iife', target: 'es2022', platform: 'browser', write: false, minify: true });
+const app = await build({ absWorkingDir: root, entryPoints: ['examples/anomaly-walkthrough.js'], bundle: true, format: 'esm', target: 'es2022', platform: 'browser', write: false, minify: true, outfile: 'anomaly-walkthrough.js', define: { WALKTHROUGH_WORKER_SOURCE: JSON.stringify(worker.outputFiles[0].text) } });
+const template = await readFile(join(root, 'examples/anomaly-walkthrough.html'), 'utf8');
+const html = template.replace('/*__APP_CSS__*/', () => app.outputFiles.find(f => f.path.endsWith('.css')).text.replace(/<\/style/gi, '<\\/style')).replace('<script>/*__APP_JS__*/</script>', () => '<script type="module">' + app.outputFiles.find(f => f.path.endsWith('.js')).text.replace(/<\/script/gi, '<\\/script') + '</script>');
+await mkdir(join(root, 'dist/examples'), { recursive: true });await writeFile(join(root, 'dist/examples/anomaly-walkthrough.html'), html);
+console.log('Built guided anomaly walkthrough (offline simulation; recordings separately opt-in).');

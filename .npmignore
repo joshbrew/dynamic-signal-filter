@@ -1,0 +1,4 @@
+dist/examples/
+.cache/
+.temp/
+node_modules/

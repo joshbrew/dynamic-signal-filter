@@ -1,0 +1,24 @@
+{
+  "project": "packages/dynamic-signal-filter",
+  "canonicalImplementation": "src/analysis, src/processing and src/core/source.ts live only in the standalone project. Parent source/API entries re-export it.",
+  "isolation": "Copied project without node_modules, dist, caches or parent checkout into a temporary directory outside the workspace. npm ci --offline, npm test and check:types passed there.",
+  "isolatedTests": {
+    "passed": 75,
+    "skipped": 1,
+    "failed": 0,
+    "skipReason": "Optional ONNX execution runtime not installed."
+  },
+  "ownershipTests": {
+    "passed": 2,
+    "checks": "Public package entry points resolve; static implementation imports cannot escape src; no runtime package dependencies."
+  },
+  "compatibility": {
+    "processingTestsPassed": 20,
+    "healthCodecBuild": "Full build and typecheck passed.",
+    "rootCommands": "events:* and pulse:build delegate to the standalone package."
+  },
+  "packaging": "Dry run excludes empirical dataset directories, runtime caches and node_modules. Lockfile and independent build/test/server scripts included in the source checkout.",
+  "browser": "Standalone root redirects to canonical simulator URL; existing 13 saved labels preserved; Prepare → live checks passed. Public module-worker check passes with identical saved-state reload, outputs/masks, preserved input buffers and unchanged weights. No console errors.",
+  "remote": "No GitHub repository or publication created.",
+  "localRepository": "Independent local Git repository initialized on main; no remote or commits created."
+}

@@ -1,0 +1,83 @@
+{
+  "capturedOn": "2026-12-02",
+  "format": "Unedited browser viewport JPEG",
+  "images": [
+    {
+      "file": "01-label-prepare-run.jpg",
+      "width": 1557,
+      "height": 1327,
+      "bytes": 251478,
+      "sha256": "3339610b23bbfbda738630e9b605575f334108eafdcb4d4b08f4249a940aaf19"
+    },
+    {
+      "file": "03-motion-overlap-raw.jpg",
+      "width": 1557,
+      "height": 1327,
+      "bytes": 231036,
+      "sha256": "97f501294d47375c28588c238a2e48e1985b767485bc70bd4be478ce37b00236"
+    },
+    {
+      "file": "04-motion-overlap-filtered.jpg",
+      "width": 1557,
+      "height": 1327,
+      "bytes": 231495,
+      "sha256": "5a93079efc2906e420fdaff5a3a582f034cb14e2be8a9d23c214508c67de36b7"
+    },
+    {
+      "file": "05-live-matching-and-filtering.jpg",
+      "width": 1557,
+      "height": 1327,
+      "bytes": 239424,
+      "sha256": "1b4c18fa96d1d37a9ac0faaed8c62e36a0e83e8779c07ba1a3bb7961c8107a91"
+    },
+    {
+      "file": "06-pause-and-label-event.jpg",
+      "width": 1557,
+      "height": 1327,
+      "bytes": 244699,
+      "sha256": "d1473a0c42d5f09cc89e553e1c0f76c3cd6baf13ab17496150398c206d621b56"
+    },
+    {
+      "file": "07-label-motion-artifact.jpg",
+      "width": 1557,
+      "height": 1327,
+      "bytes": 239428,
+      "sha256": "a5eca93d4ddbcf449ce7e11f0f15e7784aa55b29c6f7d16d891926cc8014d7e2"
+    },
+    {
+      "file": "08-prepare-reviewed-live-labels.jpg",
+      "width": 1557,
+      "height": 1327,
+      "bytes": 225993,
+      "sha256": "b6b1f3f0b418408842489a3760c70aa105bf397dee0bf650a7f57b9e57cdfeb5"
+    },
+    {
+      "file": "09-resume-with-refined-detector.jpg",
+      "width": 1557,
+      "height": 1327,
+      "bytes": 237449,
+      "sha256": "9ac5fdd86be242a1a121e45c57cbb0bba2898eac3b66d7b3d8d0d51af886b8e2"
+    },
+    {
+      "file": "10-review-live-detection-times.jpg",
+      "width": 1557,
+      "height": 1327,
+      "bytes": 245708,
+      "sha256": "3f8976d0b2ea16748af0ca909d04439ecc42f7fc3362d12942a215b3abdea5ba"
+    },
+    {
+      "file": "11-save-prepared-filter-and-api.jpg",
+      "width": 1557,
+      "height": 1327,
+      "bytes": 274554,
+      "sha256": "2a2842c6f89d470c6738d8220c42a24d7a022e594b61559bd18b81bee93655b4"
+    },
+    {
+      "file": "12-recorded-ppg-calibration-checks.jpg",
+      "width": 1687,
+      "height": 949,
+      "bytes": 188347,
+      "sha256": "90792de7e3a145fec44115a6de42c1bc828cc0acad2013a28c760496b5bcda0c"
+    }
+  ]
+}

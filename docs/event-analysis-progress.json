@@ -1,0 +1,371 @@
+{
+  "updated": "2026-12-02",
+  "queue": "Event analysis: software implementation and synthetic acceptance",
+  "items": [
+    {
+      "id": 1,
+      "task": "Preserve canonical raw blocks, explicit clocks/units and anti-aliased multi-rate alignment",
+      "status": "complete"
+    },
+    {
+      "id": 2,
+      "task": "Persist and train from all reviewed event/background annotations",
+      "status": "complete"
+    },
+    {
+      "id": 3,
+      "task": "Learn duration candidates, match multiple prototypes and suppress duplicate intervals",
+      "status": "complete"
+    },
+    {
+      "id": 4,
+      "task": "Add DSP, bounded DTW and physical-time features",
+      "status": "complete"
+    },
+    {
+      "id": 5,
+      "task": "Run browser/Node analysis in workers with separately selected CPU/WGSL/ONNX backends",
+      "status": "complete"
+    },
+    {
+      "id": 6,
+      "task": "Export/reload a self-contained standard ONNX feature model without automatic runtime downloads",
+      "status": "complete"
+    },
+    {
+      "id": 7,
+      "task": "Build simulator, label review, local persistence, docs and desktop/mobile verification",
+      "status": "complete"
+    },
+    {
+      "id": 8,
+      "task": "Ship a self-contained offline heart-rate spike app with playback, labeling, session import/export and Canvas fallback",
+      "status": "complete"
+    },
+    {
+      "id": 9,
+      "task": "Explain each detection with read-only chart focus, start/end boundaries, plain-language metrics and explicit spike/normal labeling",
+      "status": "complete"
+    },
+    {
+      "id": 10,
+      "task": "Add adjustable replay speed and past-only live simulation with bounded worker checks, retroactive range updates and separate detection export",
+      "status": "complete"
+    },
+    {
+      "id": 11,
+      "task": "Add a large start/pause/resume action, label naming, paused refinement and names on later live matches",
+      "status": "complete"
+    },
+    {
+      "id": 12,
+      "task": "Run looping live input without a deadline, show five-minute overview plus 30-second detail, prune old automatic history and retain labeled captures",
+      "status": "complete"
+    },
+    {
+      "id": 13,
+      "task": "Distinguish matched intervals from pulse boundaries, show both interval edges and a peak-time marker, and explain whole-pulse labeling",
+      "status": "complete"
+    },
+    {
+      "id": 14,
+      "task": "Fix negative first-frame playback time and report animation failures instead of silently freezing",
+      "status": "complete"
+    },
+    {
+      "id": 15,
+      "task": "Estimate leading rise with minimum sample/time context, preserve original matches and show optional onset hatching",
+      "status": "complete"
+    },
+    {
+      "id": 16,
+      "task": "Add typed label-driven artifact masking/interpolation and demo raw-versus-filtered display with past-only live context",
+      "status": "complete"
+    },
+    {
+      "id": 17,
+      "task": "Add one-click clean, motion-only and combined cleanup presets, known-clean comparison and persistent session restoration",
+      "status": "complete"
+    },
+    {
+      "id": 18,
+      "task": "Train on ten stochastic artifact examples, generate unseen test sets, show honest benchmark metrics and corroborate artifacts with a synchronized acceleration reference",
+      "status": "complete"
+    },
+    {
+      "id": 19,
+      "task": "Refine complete motion episodes, sample acceleration independently, prioritize uncertain reviews and reproduce a separate held-out benchmark",
+      "status": "complete"
+    },
+    {
+      "id": 20,
+      "task": "Preserve concurrent physiology and artifact candidates, retain background rejection and regress the two overlapping missed spikes",
+      "status": "complete"
+    },
+    {
+      "id": 21,
+      "task": "Preserve peak-on-peak physiology using isolated-example calibrated motion-reference subtraction, frozen coupling and bounded lag alignment; keep interpolation comparison",
+      "status": "complete"
+    },
+    {
+      "id": 22,
+      "task": "Import checksummed public PPG/ACC/ECG recordings and run the generic worker-based streaming labeling/cleanup workflow with honest empirical limitations",
+      "status": "complete"
+    },
+    {
+      "id": 23,
+      "task": "Generalize reference cleanup beyond positive scalar coupling with signed multiaxis lagged/adaptive models and physiological preservation checks",
+      "status": "complete",
+      "implementationNote": "Typed signed multiaxis FIR calibration/application plus explicitly gated streaming NLMS, with validation/background/removal guards. This is software completion, not successful empirical PPG recovery."
+    },
+    {
+      "id": 24,
+      "task": "Expand empirical validation to more participants and an independent wrist dataset such as PPG-DaLiA with expert review and ECG-based downstream evaluation",
+      "status": "pending"
+    },
+    {
+      "id": 25,
+      "task": "Review artifact training examples on aligned recorded traces, keep/toss with Undo, track provenance and optionally train only kept examples",
+      "status": "complete"
+    },
+    {
+      "id": 26,
+      "task": "Simplify recorded-data review/playback, tuck away optional technical controls, and optimize worker transfer, caching and rendering without changing detection algorithms",
+      "status": "complete"
+    },
+    {
+      "id": 27,
+      "task": "Add a guided highlight-label-train-review-refine-result walkthrough using real analysis, separate final-test data and honest simulation/recorded outcomes",
+      "status": "complete"
+    },
+    {
+      "id": 28,
+      "task": "Explain every walkthrough step visually with waveform previews, dataset routing, live example counts and honest before/after answer markers; preserve refinement choices when navigating back",
+      "status": "complete"
+    },
+    {
+      "id": 29,
+      "task": "Simplify to Event/Artifact labeling, optional background and explicit extra examples; exclude mixed calibration and disclose repeated final-test exposure without event-template reconstruction",
+      "status": "complete"
+    },
+    {
+      "id": 30,
+      "task": "Ship a minimal typed fit/process/push/read pipeline with portable prepared JSON, frozen reference/FIR coefficients, bounded native rings, optional tag/filter output, explicit error availability and browser/Node worker handles",
+      "status": "complete"
+    },
+    {
+      "id": 31,
+      "task": "Use the minimal public label → prepare → run → save/load workflow across all signal test apps",
+      "status": "complete"
+    },
+    {
+      "id": 32,
+      "task": "Extract the signal API and testing tool into an independent repository-ready subdirectory",
+      "status": "complete"
+    },
+    {
+      "id": 33,
+      "task": "Use dynamic-signal-filter naming, lead with its purpose, and document actual algorithms in README and demo pages",
+      "status": "complete"
+    }
+  ],
+  "evidence": {
+    "focusedTests": 15,
+    "skippedFocusedTests": 0,
+    "onnxRuntime": "Actual onnxruntime-web 1.31.1 WASM inference in Node and browser",
+    "browser": "Headless Edge, generated data; label persistence/reload, ONNX download, changed-rate/duration detection and mobile overflow checks",
+    "wgsl": "Actual WebGPU dispatch, 961 windows, maximum CPU score difference approximately 1.13e-7 with a large DC offset and missing samples",
+    "chart": "uplot-webgpu",
+    "intervalDisplay": "Standalone build passed; inspected the running browser with the user's 13 saved examples preserved. Verified match start/end, peak timestamp and marker, table columns and explanatory text. Automated browser rerun could not launch Edge in the current environment.",
+    "heartRateDemoUnitTests": 14,
+    "artifactFilterTests": 5,
+    "scenarioTests": 3,
+    "referenceCorrelationTests": 3,
+    "artifactBoundaryTests": 5,
+    "concurrentArtifactTests": 2,
+    "iterationValidation": "37 targeted tests passed plus focused TypeScript and standalone builds. Reproducible 40-seed benchmark in docs/artifact-benchmark.json: 20 held-out sets found 234/240 artifacts (6 misses, no extra intervals under IoU .4), RMSE 2.20 versus 4.62 before changes. Separate-rate 2 Hz signal / 12.5 Hz motion stays bounded and past-only. Browser correction/Undo preserved labels and correctly identified B as training data after review.",
+    "missedOverlapBrowser": "Confirmed actual misses at 7:02 and 10:31 in test seed 1710 were caused by exclusive positive-label competition/suppression. Concurrent labels plus reference bounds now score 12/12, zero extra intervals, RMSE 10.10 raw to 1.69 filtered. Browser focused recovered interval 7:03 to 7:16; signal and native-rate acceleration plots were verified on the same zoom range. Red raw trace remains untouched; green interpolation still loses some underlying pulse shape during overlap.",
+    "stochasticBrowser": "Ten A artifact labels retained across B seeds 1709 and 1710. Full-test scoring reported 10/12 found (2 extra), RMSE 10.12 to 3.61 BPM; then 9/12 found (2 extra), RMSE 10.10 to 4.30 BPM. Motion reference plotted and automatic cleanup gated by corroboration. 20 focused tests plus focused TypeScript build passed.",
+    "scenarioBrowser": "All 3 preset buttons launched live input. Combined mode matched pulse and motion classes and showed 3 interpolated sections at 8:40. Screenshot verified raw/filtered/reference traces. Reload plus Restore my session returned all 13 user examples and the previous 72/100 threshold.",
+    "onsetAndArtifactEvidence": "19 focused onset/live/refinement/demo/artifact checks passed; focused TypeScript build passed. Onset tested across 36 pulses at 1/2 Hz and three noise levels. In-app isolated session trained one artifact name on A and produced 6 estimated sections, then automatic replacements on live B beyond 19 minutes. User session retained all 13 labels.",
+    "playbackClockFix": "Reproduced Invalid live window with a negative -0.290-second arrival in the in-app browser. Fixed monotonic clock stepping; all 4 focused live tests pass. In-app start produced matches, pause/resume advanced from 272.904 to 521.088 seconds, and restart advanced beyond 40 minutes with 279 worker checks and 13 saved examples retained.",
+    "liveBrowser": "Offline Edge: large live action, 300-second overview and 30-second detail, runs beyond 12 minutes, bounded input/retained marks, pause-label-refit-resume, Undo and custom names on later data. Browser checks and 25 focused unit checks passed."
+  },
+  "limits": [
+    "Synthetic acceptance is not physiological or clinical validation.",
+    "The core scanner is windowed. The heart-rate app owns its past-only rolling windows/reconciliation; native streaming acquisition and general multi-device stream state remain caller-owned.",
+    "The portable built-in feature model is centroid distance, not XGBoost or a sequence neural network.",
+    "DTW is a separate bounded tool, not enabled at every scan window.",
+    "Physical mobile devices, native mobile ONNX deployment and clinical datasets have not been validated."
+  ],
+  "peakPreservationValidation": {
+    "focusedTests": 40,
+    "calibration": "10 isolated A motion labels; 9 accepted fits, median gain frozen before B",
+    "holdout": "Seeds 1800–1819: same 234/240 detections, 0 extra; RMSE 2.20257 interpolation -> 1.20394 subtraction; overlap peak MAE 12.87713 -> 0.55710 BPM over 23 peaks",
+    "scope": "Synthetic positive additive coupling only; no real PPG validation; no clean truth accepted by fitting or cleanup APIs"
+  },
+  "empiricalPpgValidation": {
+    "dataset": "PhysioNet Pulse Transit Time PPG Dataset v1.1.0; five checksummed records, two participants",
+    "scope": "72 bounded past-only windows; twelve heuristic motion/background training labels in s1_walk, no expert artifact truth",
+    "result": "Scalar reference calibration rejected; no recovered waveform claimed. Generic feature streaming runs on recorded data. ECG is review-only.",
+    "performance": "Node CPU ~23 ms median /26 ms p95, excluding loading/rendering",
+    "focusedTests": 55,
+    "report": "docs/empirical-ppg-benchmark.json",
+    "remaining": "Signed multiaxis/adaptive cleanup and independent participant/dataset validation"
+  },
+  "signedFirValidation": {
+    "focusedTests": 14,
+    "synthetic": "Signed lagged multiaxis mixtures preserve independent pulses; freeze/gaps/future fencing and physiological-reference rejection pass",
+    "empirical": "5 fit +3 separate validation examples in s1_walk; validation reduction -0.1%, background predicted change 41.3%; model remains rejected",
+    "remaining": "Queue 24: broader participant/dataset validation and better reviewed artifact examples; real PPG recovery not established"
+  },
+  "artifactReviewValidation": {
+    "browser": "Keep 1/8 then Undo 0/8; Toss 11 labels then Undo 12; kept-only with 0 kept clears model and proposals",
+    "userDecisions": "All test keep/toss changes undone; 8 original artifact examples remain unreviewed",
+    "persistence": "Kept markers and kept-only inclusion persist and export/import; Undo restores decisions in this session"
+  },
+  "visualExplainerValidation": {
+    "focusedTests": 2,
+    "browser": "Current five-step Event/Artifact flow verified on simulated and recorded data; visual routing and class-specific counts, preserved choices, truthful no-suggestion state. Earlier seven-step sequence consolidated.",
+    "scope": "Presentation and walkthrough navigation only; existing classifier and cleanup algorithms unchanged. Welcome sketch is explicitly illustrative; recorded results have no invented artifact-truth markers."
+  },
+  "guidedWalkthroughValidation": {
+    "focusedTests": 9,
+    "path": "packages/health-codec/dist/examples/anomaly-walkthrough.html",
+    "browser": "Completed simulated and prepared-recorded paths; explicit suggestions and labels, B feedback, additional-example preview/selection, untouched C result, replay and first/refined model comparison",
+    "simulation": "Fixed synthetic seeds are unchanged. Results depend on explicitly chosen event/artifact/background examples; see eventArtifactLabelingValidation for the current checked configuration.",
+    "recorded": "Separate s1_walk training/review times and s2_walk final test; unchecked heuristic suggestions, explicit rejection of insufficient calibration, no expert truth or clean-waveform score",
+    "limits": "Fixed synthetic lesson is not empirical or clinical validation. Queue24 remains pending. Guide sessions do not modify saved labels in either full tool. Replay is completed analysis, not fresh streaming inference."
+  },
+  "usabilityPerformanceValidation": {
+    "report": "docs/empirical-performance.json",
+    "focusedTests": 7,
+    "payload": "198049 -> 63025 bytes for default view (68.18% reduction), native rates retained",
+    "compute": "20 checks: uncached analysis median24.15ms, cached view-only median0.035ms; excludes render and inter-thread transfer timing",
+    "browser": "Reviewed/next and one-click Play-from-review; cache-hit view changes; optional ECG and axes load on demand; saved decisions unchanged",
+    "remaining": "Queue24: broader empirical validation. Existing real-data cleanup calibration remains rejected."
+  },
+  "eventArtifactLabelingValidation": {
+    "focusedTests": 4,
+    "browser": "Five-step simulated flow with Event and Artifact actions, optional background omitted; explicit B event review and three unchecked-by-default A artifacts; separate event/artifact scoring; second C use clearly marked exploratory. Recorded artifact-only training completes without forcing a clean result.",
+    "syntheticExample": "6/6 raw C event detections,11/12 artifact detections,0 extras for both models; cleanup enabled after explicit extra artifacts; RMSE12.04 to2.05BPM over1441 identical readings,0 exclusions.",
+    "biasControls": "No event-template replacement; explicit event/artifact overlaps excluded from artifact-only calibration; event-only labels cannot enable cleanup; no automatically accepted examples; repeated C tests counted."
+  },
+  "signalPipelineValidation": {
+    "focusedChecks": 27,
+    "pipelineTests": 8,
+    "types": "Public portable/browser/Node consumer compiles with strict TypeScript; all expose SignalPipeline methods.",
+    "weights": "Scalar gain and signed FIR coefficients/scales/prototypes survive JSON and reproduce matches/masks/output; fitted state remains unchanged during processing.",
+    "stream": "90 native-rate chunks, maximum2857 retained samples in the CLI example; fractional-millisecond native rates and epoch clock mappings regression-tested; snapshots stay caller-owned.",
+    "metrics": "Independent labels enable precision/recall; known clean references enable same-timestamp paired RMSE with exclusions. No clean/label truth means explicit unavailable metrics. Generic fixture includes false positives rather than silently adding BPM-specific policy.",
+    "example": "npm run events:pipeline; packages/health-codec/examples/signal-pipeline.mjs; .temp/health-codec-signal-pipeline.json",
+    "browser": "Public module-worker test executed in browser: passed, JSON reload and output/mask identical, input buffers preserved, weights unchanged.",
+    "limits": "Prepared compatibility requires matching units/roles and appropriate sensor coupling; frozen reference models are not universal reconstruction. Generic window scanner uses received centered preprocessing; boundary matches remain provisional."
+  },
+  "minimalWorkflowValidation": {
+    "focusedChecks": 39,
+    "types": "Strict public portable/browser/Node consumer and analysis build pass.",
+    "apps": [
+      "Recorded PPG",
+      "Pulse live simulator",
+      "Guided walkthrough",
+      "Advanced multi-rate event lab"
+    ],
+    "architecture": "All fitting and common cleanup use createSignalPipeline. Optional advanced WGSL/ONNX workers hydrate the same prepared weights without fitting again. Source/view caching and BPM domain policy stay in app adapters.",
+    "persistence": "Prepared JSON stores actual fitted coefficients and prototypes separately from labels. Existing saved labels and review decisions preserved.",
+    "browser": "Recorded PPG label → prepare → replay, canonical prepared JSON save/file-chooser restore, labels preserved; pulse explicit Prepare → live worker checks with fixed weights; advanced CPU signal lab reports 7 matches; public module-worker parity/reload test passes (weights, output/mask identical, inputs preserved).",
+    "limits": "Recorded PPG calibration may reject; gaps remain explicit. Independent empirical/clinical validation is still queue24."
+  },
+  "standaloneExtractionValidation": {
+    "project": "packages/dynamic-signal-filter",
+    "canonicalImplementation": "src/analysis, src/processing and src/core/source.ts live only in the standalone project. Parent source/API entries re-export it.",
+    "isolation": "Copied project without node_modules, dist, caches or parent checkout into a temporary directory outside the workspace. npm ci --offline, npm test and check:types passed there.",
+    "isolatedTests": {
+      "passed": 75,
+      "skipped": 1,
+      "failed": 0,
+      "skipReason": "Optional ONNX execution runtime not installed."
+    },
+    "ownershipTests": {
+      "passed": 2,
+      "checks": "Public package entry points resolve; static implementation imports cannot escape src; no runtime package dependencies."
+    },
+    "compatibility": {
+      "processingTestsPassed": 20,
+      "healthCodecBuild": "Full build and typecheck passed.",
+      "rootCommands": "events:* and pulse:build delegate to the standalone package."
+    },
+    "packaging": "Dry run excludes empirical dataset directories, runtime caches and node_modules. Lockfile and independent build/test/server scripts included in the source checkout.",
+    "browser": "Standalone root redirects to canonical simulator URL; existing 13 saved labels preserved; Prepare → live checks passed. Public module-worker check passes with identical saved-state reload, outputs/masks, preserved input buffers and unchanged weights. No console errors.",
+    "remote": "No GitHub repository or publication created.",
+    "localRepository": "Independent local Git repository initialized on main; no remote or commits created."
+  },
+  "methodologyDisclosure": {
+    "package": "dynamic-signal-filter",
+    "purpose": "Label signal events and artifacts, then detect matching events or filter matching artifacts in recordings and live streams.",
+    "detection": [
+      "multi-duration normalized cross-correlation",
+      "standardized nearest-centroid feature classification"
+    ],
+    "cleanup": [
+      "masking",
+      "linear interpolation",
+      "fixed scalar reference subtraction with bounded lag search",
+      "signed FIR subtraction with NLMS calibration"
+    ],
+    "dtw": "Exported distance utility; not invoked by current scanner or demos.",
+    "weights": "Frozen during ordinary inference; explicit refit or lower-level opt-in adaptation required to update.",
+    "browser": "Live BPM/motion simulation running at 60x with saved labels preserved, completed checks and reference subtraction estimates visible; no console errors."
+  },
+  "screenshotWalkthrough": {
+    "capturedOn": "2026-12-02",
+    "readme": "README.md",
+    "notes": "docs/screenshots/README.md",
+    "images": 11,
+    "coverage": [
+      "active rolling inference",
+      "event labeling",
+      "artifact labeling",
+      "explicit preparation",
+      "resumed inference",
+      "detection timing",
+      "same-interval raw and filtered comparison",
+      "prepared JSON download",
+      "recorded PPG rejected-calibration checks"
+    ],
+    "scope": "Actual unedited UI captures. Synthetic BPM + movement demonstrate live workflow; recorded PPG failed validation remains explicit gaps. No real-device or clinical validation claim.",
+    "session": "Original 13 saved labels restored, prepared, and resumed after capturing the two-example refinement."
+  },
+  "readmeQuickstart": {
+    "example": "examples/single-signal.mjs",
+    "structure": "Problem, runnable public import, input format, saved filter and live worker, demo steps, short screenshot gallery.",
+    "setup": "docs/SETUP.md",
+    "validation": "Fresh build and complete quickstart executed successfully. README example matches the runnable file; local links and anchors checked; 11 screenshots retained.",
+    "motionExample": "examples/quickstart.mjs"
+  },
+  "simplicityPass": {
+    "date": "2026-12-03",
+    "input": "createSignalRecording wraps plain or typed arrays in the existing AnalysisRecording format. Single-channel and multirate forms preserve units, clocks, start times and optional source metadata. Full recording API unchanged.",
+    "packaging": {
+      "CompressedBytes": 389372,
+      "UnpackedBytes": 1585913,
+      "Files": 89,
+      "DemoOrDevelopmentFiles": 0,
+      "previousCompressedBytes": 3265976,
+      "sourceAndDemos": "Retained in repository; library-only build available as npm run build:lib."
+    },
+    "bundle": {
+      "minifiedBytes": 64227,
+      "gzipBytes": 21410
+    },
+    "readability": "Four core modules formatted; minified compiled JavaScript compared before/after and identical. No runtime or development dependency added.",
+    "validation": {
+      "focusedTestsPassed": 16,
+      "types": "Strict portable/browser/Node consumer checks pass, including new helper and invalid-input hints.",
+      "examples": "Single-signal example matches 15–17 seconds and masks 40 samples. Motion example prepares reference weights and exports JSON.",
+      "installedArchive": "Final tarball installed offline in clean consumer. Portable and Node worker outputs identical. Browser, ONNX, WebGPU and DSP exports resolve.",
+      "documentation": "README matches runnable single-signal example; local links and anchors checked; 11 screenshots retained."
+    },
+    "streaming": "Existing bounded-window scanning retained. Documentation shows batched chunks to reduce calls; no automatic throttling or discarded readings introduced."
+  }
+}

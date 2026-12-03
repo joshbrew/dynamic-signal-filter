@@ -1,0 +1,672 @@
+{
+  "dataset": {
+    "name": "Pulse Transit Time PPG Dataset",
+    "version": "1.1.0",
+    "url": "https://physionet.org/content/pulse-transit-time-ppg/1.1.0/",
+    "doi": "10.13026/jpan-6n92",
+    "license": "ODbL-1.0",
+    "authors": "Mehrgardt, Khushi, Poon & Withana (2022)",
+    "sourceRateHz": 500,
+    "sha256": "7d64a939c13b01dffa1e1e9d1e9dd2347a77310d1ba55de56504715dac7ef2ea",
+    "format": "WFDB 212",
+    "transformations": "Physical WFDB calibration; causal order-4 highpass .5 Hz + lowpass 8 Hz, decimated PPG 100 Hz and ACC 50 Hz; ECG .5–35 Hz,125 Hz. First 5 s excluded as warm-up. Causal filter phase delay retained. No ECG or annotations used by cleanup."
+  },
+  "training": {
+    "recordingId": "s1_walk",
+    "fromMs": 10000,
+    "throughMs": 125000,
+    "motionLabels": 8,
+    "backgroundLabels": 4,
+    "labelProvenance": "Accelerometer RMS heuristic proposals, not expert artifact labels",
+    "classifier": "Existing generic feature classifier; PPG + motion,25 Hz analysis",
+    "threshold": 0.5
+  },
+  "referenceCalibration": null,
+  "firCalibration": {
+    "model": null,
+    "reason": "failed-validation",
+    "trainingEpisodes": 5,
+    "validationEpisodes": 3,
+    "trainingSamples": 960,
+    "validationReduction": -0.0010593752907666065,
+    "backgroundChangeRatio": 0.41279046586950063
+  },
+  "summary": {
+    "windows": 72,
+    "medianComputeMs": 22.366899999999987,
+    "p95ComputeMs": 25.684600000000046,
+    "maximumReceivedPpgSamples": 6001,
+    "inference": "Node CPU reference, excludes loading and chart rendering",
+    "outcome": "Signed FIR failed validation/background checks on current heuristic examples. No reference-subtracted waveform claimed; fallback is explicitly masked.",
+    "unchangedRawAndUnmarkedSamples": true
+  },
+  "limitations": [
+    "Two participants, three activities only; not a generalization benchmark across the full dataset.",
+    "No clean PPG waveform or expert artifact intervals: no recovery RMSE, precision/recall or clinical accuracy reported.",
+    "ECG and R-peak annotations never used by training, scanning or cleanup.",
+    "Causal passband phase delay retained; first 5 seconds excluded."
+  ],
+  "rows": [
+    {
+      "id": "s1_walk",
+      "subject": "s1",
+      "activity": "walk",
+      "sourceSha256": "7d64a939c13b01dffa1e1e9d1e9dd2347a77310d1ba55de56504715dac7ef2ea",
+      "scope": "Later nonoverlapping time; same participant/session",
+      "checks": [
+        {
+          "throughMs": 155000,
+          "proposals": 12,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 5,
+          "elapsedMs": 38.07169999999999,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 185000,
+          "proposals": 7,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 4,
+          "elapsedMs": 26.750399999999985,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 215000,
+          "proposals": 3,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 3,
+          "elapsedMs": 26.197399999999988,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 245000,
+          "proposals": 7,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 5,
+          "elapsedMs": 24.475799999999992,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 275000,
+          "proposals": 8,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 6,
+          "elapsedMs": 24.74969999999996,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 305000,
+          "proposals": 9,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 7,
+          "elapsedMs": 24.3519,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 335000,
+          "proposals": 8,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 6,
+          "elapsedMs": 22.366499999999974,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 365000,
+          "proposals": 9,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 5,
+          "elapsedMs": 22.244199999999978,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 395000,
+          "proposals": 8,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 4,
+          "elapsedMs": 23.68670000000003,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 425000,
+          "proposals": 6,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 4,
+          "elapsedMs": 25.241899999999987,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 455000,
+          "proposals": 4,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 3,
+          "elapsedMs": 25.684600000000046,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 485000,
+          "proposals": 4,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 3,
+          "elapsedMs": 22.345799999999997,
+          "receivedSamples": 6001
+        }
+      ]
+    },
+    {
+      "id": "s1_run",
+      "subject": "s1",
+      "activity": "run",
+      "sourceSha256": "098dfaa6c93ad706ac55eb535fd263fc59cf9a8f5e7266bb7450a0a89059850e",
+      "scope": "Unlabeled activity, same participant",
+      "checks": [
+        {
+          "throughMs": 65000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 24.16229999999996,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 95000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 21.82619999999997,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 125000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 22.908000000000015,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 155000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 21.438299999999913,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 185000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 22.00369999999998,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 215000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 22.920999999999935,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 245000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 21.750499999999988,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 275000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 21.910799999999995,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 305000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 22.436800000000062,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 335000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 22.96810000000005,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 365000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 22.814499999999953,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 395000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 23.63970000000006,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 425000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 23.084699999999998,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 455000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 22.2337,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 485000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 21.65599999999995,
+          "receivedSamples": 6001
+        }
+      ]
+    },
+    {
+      "id": "s1_sit",
+      "subject": "s1",
+      "activity": "sit",
+      "sourceSha256": "5b7c003830efae024ff2f43fbc09bd9956cc5dc27d24bbe93299a0cfcd7d6daf",
+      "scope": "Unlabeled activity, same participant",
+      "checks": [
+        {
+          "throughMs": 65000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 24.512499999999932,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 95000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 22.27959999999996,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 125000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 21.850299999999947,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 155000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 22.08680000000004,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 185000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 23.028599999999983,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 215000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 21.692800000000034,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 245000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 21.997600000000034,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 275000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 22.695400000000063,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 305000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 22.89969999999994,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 335000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 23.52839999999992,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 365000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 22.55510000000004,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 395000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 21.908699999999953,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 425000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 23.151399999999967,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 455000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 23.159200000000055,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 485000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 22.366899999999987,
+          "receivedSamples": 6001
+        }
+      ]
+    },
+    {
+      "id": "s2_walk",
+      "subject": "s2",
+      "activity": "walk",
+      "sourceSha256": "32e106054fa6bdbb6fc3a4eb3191177bc0c5d6d57045662e5ae008d9c2d9e4ea",
+      "scope": "Unlabeled different participant; model frozen",
+      "checks": [
+        {
+          "throughMs": 65000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 23.357500000000073,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 95000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 24.879799999999932,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 125000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 21.683299999999917,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 155000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 21.392900000000054,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 185000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 23.260999999999967,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 215000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 21.746999999999844,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 245000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 21.65370000000007,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 275000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 21.91249999999991,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 305000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 23.480299999999943,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 335000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 24.71419999999989,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 365000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 21.842600000000175,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 395000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 24.323700000000144,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 425000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 21.935200000000123,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 455000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 23.296299999999974,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 485000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 21.358999999999924,
+          "receivedSamples": 6001
+        }
+      ]
+    },
+    {
+      "id": "s2_run",
+      "subject": "s2",
+      "activity": "run",
+      "sourceSha256": "a49afef8809af21f1d7ceb63860bb8a48c9daff7eab4565960c6c1e0a9684227",
+      "scope": "Unlabeled different participant; model frozen",
+      "checks": [
+        {
+          "throughMs": 65000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 23.260499999999865,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 95000,
+          "proposals": 2,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 2,
+          "elapsedMs": 21.610400000000027,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 125000,
+          "proposals": 5,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 2,
+          "elapsedMs": 21.86609999999996,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 155000,
+          "proposals": 4,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 2,
+          "elapsedMs": 21.170799999999872,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 185000,
+          "proposals": 3,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 3,
+          "elapsedMs": 22.258199999999988,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 215000,
+          "proposals": 6,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 2,
+          "elapsedMs": 21.07230000000004,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 245000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 21.63519999999994,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 275000,
+          "proposals": 1,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 1,
+          "elapsedMs": 21.711399999999912,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 305000,
+          "proposals": 2,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 2,
+          "elapsedMs": 22.11160000000018,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 335000,
+          "proposals": 3,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 3,
+          "elapsedMs": 22.145899999999983,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 365000,
+          "proposals": 5,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 3,
+          "elapsedMs": 22.545799999999872,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 395000,
+          "proposals": 2,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 2,
+          "elapsedMs": 22.730299999999943,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 425000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 21.766800000000103,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 455000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 22.23259999999982,
+          "receivedSamples": 6001
+        },
+        {
+          "throughMs": 485000,
+          "proposals": 0,
+          "estimatedIntervals": 0,
+          "maskedIntervals": 0,
+          "elapsedMs": 20.711000000000013,
+          "receivedSamples": 6001
+        }
+      ]
+    }
+  ]
+}

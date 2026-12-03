@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Signal pipeline worker check</title>
+<style>body{font:15px system-ui;max-width:800px;margin:40px auto;padding:20px;color:#26313e}button{font:inherit;padding:10px 16px}pre{white-space:pre-wrap;background:#f3f5f8;padding:18px}</style>
+<h1>Signal pipeline worker check</h1><p>Runs the public API with generated data. Checks saved-state reload and browser-worker output against the portable implementation.</p><button id="run">Run check</button><pre id="result" role="status">Ready.</pre>
+<script type="module">
+import { createSignalPipeline, simulateEvents } from '../dist/analysis/index.js';
+import { createBrowserSignalPipeline } from '../dist/analysis/browser.js';
+const button = document.getElementById('run'), output = document.getElementById('result');
+button.onclick = async () => {
+  button.disabled = true;output.textContent = 'Running…';let worker, local;
+  try {
+    const sim = simulateEvents({ durationSeconds: 24, fastRateHz: 128, slowRateHz: 96 }), [a, b] = sim.recordings;
+    local = createSignalPipeline({ recipe: { channelKeys: ['fast', 'slow'], analysisRateHz: 64, lowpassHz: 12, detrend: 'constant' }, scan: { stepMs: 50 }, cleanup: { signalChannel: 'fast', method: 'mask' } });
+    await local.fit(a, [{ label: 'event', type: 'artifact', startTimeMs: sim.starter.startTimeMs, endTimeMs: sim.starter.endTimeMs }]);
+    const saved = JSON.parse(JSON.stringify(await local.export()));worker = await createBrowserSignalPipeline({ prepared: saved });
+    const expected = await local.process(b, { mode: 'filter' }), actual = await worker.process(b, { mode: 'filter' });
+    const assert = (ok, message) => { if (!ok) throw Error(message); };
+    assert(JSON.stringify(actual.matches) === JSON.stringify(expected.matches), 'Worker matches differ');
+    assert(actual.output.values.every((x, i) => Object.is(x, expected.output.values[i])), 'Worker output differs');
+    assert(actual.output.mask.every((x, i) => x === expected.output.mask[i]), 'Worker masks differ');
+    const inputLength = b.streams[0].channels[0].values.length;await worker.push(b);const second = await worker.process(b);
+    assert(b.streams[0].channels[0].values.length === inputLength, 'Caller input was detached');
+    assert(JSON.stringify(await worker.export()) === JSON.stringify(saved), 'Weights changed while processing');
+    assert(second.raw.values.length > 0 && second.output === null, 'Tag mode did not preserve raw readings');
+    output.textContent = JSON.stringify({ passed: true, backend: 'browser module worker', matches: actual.matches.length, jsonReload: 'identical', outputAndMask: 'identical', inputBuffers: 'preserved', weights: 'unchanged', errorWithoutTruth: second.metrics.waveform, scope: 'Transport/reproducibility check with a labeled synthetic burst, not a physiological validation.' }, null, 2);
+  } catch (error) { output.textContent = 'Failed: ' + error.message; }
+  finally { worker?.close();local?.close();button.disabled = false; }
+};
+</script></html>
