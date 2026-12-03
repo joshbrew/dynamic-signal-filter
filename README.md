@@ -119,6 +119,69 @@ Open **http://127.0.0.1:4175/**. Choose **Both + cleanup**:
 3. Click **2. Prepare labels**, then **Resume live**.
 4. Add more examples when needed. **Save prepared filter** downloads the trained filter.
 
+## What the workflow runs, and why
+
+**Default:** NCC shape matching on the CPU, with `mode: 'tag'`. Cleanup runs only when you configure it and request `mode: 'filter'`.
+
+| Step | What runs | Why |
+| --- | --- | --- |
+| Label | You mark each example's name, times and type: event, artifact or background. | Tell the model which patterns to find, clean or ignore. |
+| Train: `fit()` | Align selected channels, low-pass filter and apply configured preprocessing. Save representative shapes, feature averages and example lengths. | Compare signals on the same time grid and learn from your examples. Raw readings stay separate. |
+| Find: `process()` / `push()` | Slide windows of several lengths across new data. Stretch/compress saved shapes to each length and score them with **normalized cross-correlation (NCC)**. | Find a repeated shape even when its length, offset or overall size changes. CPU correlation can use FFT for long scans. |
+| Select | Apply the score threshold, compare competing labels and remove duplicate same-label hits. Do not return background matches. | Turn many overlapping candidate windows into a smaller list of matches. |
+| Clean, if requested | Apply the selected method below to artifact matches. Reference/FIR weights are learned during `fit()`. | Handle noise separately from event detection. Event templates are never pasted into the output. |
+| Continue live | Repeat on the bounded received history. Keep learned shapes and weights fixed. | Limit memory and avoid training on the detector's own guesses. Call `fit()` again to use reviewed changes. |
+
+**Alternative detector:** `scan: { method: 'features' }` replaces NCC scoring with **nearest-centroid classification**. It measures amplitude, rate of change and frequency content, then compares those measurements with each label's learned average. Try it when those measurements matter more than an exact waveform shape. It is a simple classifier; its score is not a probability.
+
+NCC normalizes offset and size. If the actual height of a spike matters, check the raw values too. The BPM demo adds those checks itself; they are not rules imposed on every signal.
+
+### Choose cleanup
+
+| `cleanup.method` | What it does | Use it when |
+| --- | --- | --- |
+| `mask` | Put `NaN` in matched artifact sections. | You want to exclude bad data without guessing the missing signal. |
+| `interpolate` | Draw a straight line between clean edges of a short gap. | A short estimate is acceptable. It cannot recover a hidden peak. |
+| `reference` | Subtract a scaled, time-shifted reference, using a saved positive multiplier. | One reference has a stable, roughly additive relationship with the noise. Calibration needs at least three consistent isolated artifact examples. |
+| `fir` | Subtract a signed weighted sum of current/past reference samples. **NLMS** learns the weights during calibration; separate examples check them. | Several axes or delays matter. Calibration needs at least six artifact and two background examples, and must pass its checks. |
+
+Failed calibration or missing context leaves gaps or waiting sections. Detection preprocessing does not automatically preprocess native cleanup inputs. [Exact steps and settings](METHODOLOGY.md#step-by-step).
+
+### Extra tools and optional backends
+
+These exports are available separately. The table says where the workflow uses them; importing a tool does not switch it on.
+
+| Tool | Runs in the normal workflow? | What it is for |
+| --- | --- | --- |
+| **DTW:** `dtwDistance()` | **No. Neither detector mode nor cleanup calls it.** | Compare two selected sequences when their rise, peak or fall take different amounts of time. DTW can stretch those parts separately. It returns a distance, not labels or filtered data. |
+| Motion checks: `correlateArtifactReference()`, `refineArtifactBoundaries()` | The BPM app calls them; the generic pipeline does not add those rules. | Check whether a candidate lines up with reference movement and adjust its bounds to the motion episode. |
+| Online adaptation: `createAdaptiveArtifactFilter()` | Used internally to train FIR weights; live updates are **off** in the prepared pipeline. | Build a separate filter that updates as samples arrive, with adaptation enabled explicitly. Use only when you can control which samples train it. |
+| Fixed filters: `createFilter()`, `filterPresets`, `SignalProcessor` | Configured `recipe.filters` run during detector preprocessing. Presets and `SignalProcessor` are not automatically applied. | Apply low/high/band-pass, notch, FIR, smoothing or RMS filters. `SignalProcessor` keeps filter state across native blocks. Presets are starting settings to inspect, not sensor-specific rules. |
+| Array DSP: `resampleUniform()`, `detrend()`, `standardize()`, `derivative()`, `findPeaks()` | The workflow reuses some internally; each can also be called directly. | Change a sampling grid, remove a baseline, scale values, measure slope or find peaks in your own code. |
+| Frequency tools: `fft()`, `welchSpectrum()`, `spectralBandPower()` | Correlation may use FFT; feature extraction uses Welch spectra. | Inspect frequencies or calculate band power outside the classifier. |
+| Lower-level detector: `trainEventModel()`, `scanEventModel()`, `eventFeatures()` | The pipeline uses these internally. | Call training/scanning directly, inspect feature vectors or supply an advanced matcher backend without the pipeline wrapper. |
+| Buffers/decoding: `SampleRing`, `FixedFrameDecoder`, `readInt24()`, `sampleTime()` | Not required by the label pipeline. | Buffer samples, split binary packets, decode 24-bit readings or calculate sample timestamps in an acquisition adapter. |
+| Evaluation/simulation: `evaluateEvents()`, `simulateEvents()` | Accuracy metrics run only when you provide test labels/clean reference data. Simulations are demo/test inputs. | Count false positives and misses, or generate known test signals. Match scores alone do not measure accuracy. |
+| WebGPU/WGSL: `createWebGpuEventMatcher()` | Only when explicitly selected through the advanced matcher/analyzer. | Run the same NCC comparison on the GPU. Try it for larger workloads and measure whether GPU overhead pays off. It is not a different classifier. |
+| ONNX: `exportEventOnnx()`, `createOnnxEventClassifier()` | Only when explicitly exported/loaded with an ONNX runtime. | Run the feature-centroid score calculation in an ONNX host. The graph does not include NCC, window selection or artifact cleanup. |
+| Browser/Node workers | Only when you create a worker handle. | Move the same pipeline off the UI or server thread. This changes where computation runs, not the matching method. |
+
+**Why isn't DTW the detector?** The implemented scanner uses NCC with whole-shape duration scaling, which can score many windows through correlation. The DTW export compares one pair of sequences at a time. Stream detection with DTW would need its own candidate scoring, work limits and evaluation; that integration is not implemented. There is no `scan.method: 'dtw'` switch.
+
+Call the extras directly when needed:
+
+```js
+import { dtwDistance } from 'dynamic-signal-filter';
+import { detrend, welchSpectrum } from 'dynamic-signal-filter/processing';
+import { createWebGpuEventMatcher } from 'dynamic-signal-filter/webgpu';
+import { exportEventOnnx } from 'dynamic-signal-filter/onnx';
+
+const a = Float64Array.of(0, 1, 3, 1, 0);
+const b = Float64Array.of(0, 1, 2, 3, 2, 1, 0);
+const comparison = dtwDistance([a], [b], { radiusSamples: 3 });
+console.log(comparison.distance); // comparison only; does not alter the detector
+```
+
 ## Screenshots
 
 These are unedited screenshots of the app. The heart-rate demo uses simulated data at 60× speed. Red is original, green is filtered, and dashed gray is the simulated clean signal. Lavender bands mark events; brown bands mark artifacts. The blue outline selects the detail view.
@@ -169,9 +232,7 @@ These are unedited screenshots of the app. The heart-rate demo uses simulated da
 
 [Capture settings and steps](docs/screenshots/README.md).
 
-## Algorithms and further examples
-
-Detection uses **normalized cross-correlation (NCC)** across several event lengths, or **nearest-centroid classification** of signal features. Cleanup supports masking, interpolation, scalar reference subtraction and signed FIR subtraction trained with NLMS. DTW is a separate utility; the detector does not use it.
+## More examples
 
 - [Recipes: tagging, cleanup, streaming, workers and evaluation](SIGNAL-RECIPES.md)
 - [Array input, live chunks and metadata](docs/SIMPLE-INPUT.md)

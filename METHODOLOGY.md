@@ -4,7 +4,88 @@ This project performs supervised matching of labeled signal intervals, followed 
 
 The detector is **multi-duration normalized cross-correlation** (`template`) or **standardized nearest-centroid classification** (`features`). Cleanup is masking, interpolation, scalar reference subtraction or an NLMS-trained signed FIR filter.
 
-**DTW** means dynamic time warping. A DTW utility is included, but the current scanner and demos do not call it. Calling the current detector a DTW classifier would be inaccurate.
+## Step by step
+
+### 1. Mark examples
+
+Each label supplies a name, a start and end time, and a type. `event` means find it, `artifact` means find it and optionally clean it, and `background` means learn this as a pattern to ignore.
+
+### 2. Train the detector with `fit(recording, labels)`
+
+The detector selects the channels in `recipe.channelKeys`, maps their clocks, and puts them on the common `analysisRateHz` grid. It applies `lowpassHz`, then your detrending and extra filter settings. Missing readings stay missing.
+
+It extracts each labeled interval and saves:
+
+- **Shapes:** subtract each example's mean, normalize its size, and keep a few representative shapes per label. Similar examples are averaged together.
+- **Lengths:** keep a bounded set of short-to-long window lengths based on the labeled durations.
+- **Features:** measure amplitude, changes and frequency content. Save a mean feature vector per label and scales learned from all labeled examples.
+
+Training prepares both shapes and features. `scan.method` chooses which one is used to find matches.
+
+### 3. Train cleanup, if configured
+
+This is a separate part of `fit()`. It uses the native signal and reference readings, not the detector's resampled/preprocessed arrays. Preprocess those native inputs yourself if the cleanup model needs it.
+
+- `mask` and `interpolate` need no learned subtraction weights.
+- `reference` estimates one positive multiplier from at least three consistent, isolated artifact examples. At each example it compares the reference with signal changes above a line joining the surrounding edges. The median accepted multiplier is saved.
+- `fir` learns signed weights for current/past samples from one or more reference channels. **NLMS** updates the weights on the fitting examples. Separate artifact examples and quiet sections check the result. Failed checks leave no accepted FIR filter.
+
+Known event/artifact overlaps are excluded from artifact-only cleanup training. An event label does not supply a replacement waveform.
+
+### 4. Compare new windows with `process()` or `push()`
+
+Apply the same detector preprocessing as training, then slide several window lengths across the received data. Choose one comparison:
+
+| Setting | Comparison |
+| --- | --- |
+| `scan: { method: 'template' }` (default) | Stretch/compress each saved shape to the candidate length. **NCC** compares its shape with the new window after removing offset and normalizing size. Average scores across active channels; keep the best shape/length score for each label at each start time. |
+| `scan: { method: 'features' }` | Measure each window's amplitude, changes and frequency content. Scale the differences using training values, then calculate the distance to each label's saved feature average. A smaller distance gives a higher score. |
+
+The template path rescales the whole shape evenly. A two-second example might be tried as a shorter or longer shape. It does not independently stretch the rise, peak and fall.
+
+### 5. Turn scores into intervals
+
+Apply `threshold` and `minMargin`, select peaks in the match scores, and suppress duplicate same-label intervals. Background classes compete with matches but are not returned. The selected window supplies the match's start and end; its score measures similarity, not probability.
+
+The generic pipeline allows simultaneous event and artifact labels. The BPM demo adds its own raw rise checks, movement checks and boundary adjustments. Those are app rules, outside the generic classifier.
+
+### 6. Tag or clean
+
+`mode: 'tag'` returns matches without filtered output. `mode: 'filter'` also applies cleanup to artifact intervals:
+
+| Cleanup setting | Operation on a matched artifact |
+| --- | --- |
+| `mask` | Put `NaN` in that section and mark it unavailable. |
+| `interpolate` | Join clean context on either side with a straight line, within the allowed gap length. |
+| `reference` | Choose a bounded time offset and subtract the reference's deviation times the saved multiplier. The multiplier is not fitted again. |
+| `fir` | Multiply current/past reference-axis readings by the saved weights, add them, and subtract that estimate. The weights are not fitted again. |
+
+Original readings are kept. Missing context, missing references, rejected calibration or failed cleanup guards leave gaps or waiting sections.
+
+### 7. Repeat on the live stream
+
+`push()` adds new chunks to a bounded history and repeats steps 4–6. It uses only received readings. Matches can be added to earlier times or change boundaries when more context arrives. `read()` calls `push()` for each chunk and awaits your result callback. Neither call trains on its predictions.
+
+`export()` saves the shapes, feature averages/scales, lengths, settings and accepted cleanup weights. Loading that JSON skips training and starts with empty live history.
+
+### What runs DTW, WGSL and ONNX?
+
+- **DTW:** only a direct call to the exported `dtwDistance()` function runs dynamic time warping. It aligns parts of two sequences at different speeds and returns their distance. No `fit`, `process`, `push` or demo step calls it. There is no `scan.method: 'dtw'` option.
+- **WGSL:** the optional WebGPU matcher calculates NCC scores in step 4. The matching rule stays the same.
+- **ONNX:** the optional exported graph calculates the feature-centroid scores in step 4. It does not run labeling, window selection or artifact cleanup. The portable pipeline does not load ONNX Runtime automatically.
+
+For example, this calls DTW directly on two single-channel sequences:
+
+```js
+import { dtwDistance } from 'dynamic-signal-filter';
+
+const a = Float64Array.of(0, 1, 3, 1, 0);
+const b = Float64Array.of(0, 1, 2, 3, 2, 1, 0);
+const comparison = dtwDistance([a], [b], { radiusSamples: 3 });
+console.log(comparison.distance); // lower means closer under this distance
+```
+
+This returns a comparison only. It does not register a label or add DTW to the detector. Normalize channels first if their units or scales should carry equal weight.
 
 ## What each page runs
 

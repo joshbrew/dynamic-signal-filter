@@ -367,5 +367,44 @@
       "documentation": "README matches runnable single-signal example; local links and anchors checked; 11 screenshots retained."
     },
     "streaming": "Existing bounded-window scanning retained. Documentation shows batched chunks to reduce calls; no automatic throttling or discarded readings introduced."
+  },
+  "methodSteps": {
+    "date": "2026-12-03",
+    "documentation": [
+      "README.md",
+      "METHODOLOGY.md#step-by-step"
+    ],
+    "steps": [
+      "labels",
+      "detector training",
+      "separate native cleanup calibration",
+      "NCC or feature scoring",
+      "threshold and duplicate selection",
+      "artifact cleanup",
+      "bounded live repetition and export"
+    ],
+    "dtw": "Only dtwDistance() calls DTW. Whole-shape rescaling plus NCC is the default detector, not nonlinear DTW alignment.",
+    "validation": "Source code reviewed; documentation links and direct DTW example checked. No implementation change."
+  },
+  "methodInventory": {
+    "date": "2026-12-03",
+    "readme": "What the workflow runs, and why",
+    "coverage": [
+      "CPU NCC/tag defaults",
+      "training/preprocessing/scoring/selection/live steps and reasons",
+      "optional feature classifier",
+      "cleanup choices and assumptions",
+      "DTW direct-only scope and missing stream integration",
+      "explicit motion rules",
+      "adaptive FIR opt-in",
+      "fixed DSP and spectra",
+      "lower-level detector",
+      "buffers and decoders",
+      "evaluation and simulation",
+      "WGSL NCC",
+      "ONNX feature scores",
+      "workers"
+    ],
+    "validation": "All 27 documented named exports resolve. Direct DTW example and README links checked; all 11 screenshots retained. Documentation only."
   }
 }
