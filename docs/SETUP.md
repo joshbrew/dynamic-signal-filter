@@ -39,4 +39,4 @@ This package has not been published to GitHub or npm. It is private and has no o
 
 ## Library-only build and archive
 
-`npm run build:lib` builds the API and workers without building the demo pages. `npm run build` also builds the demos. `npm pack` includes the compiled API and workers plus the README and API guides. Source, tests, screenshots and demo pages remain in this repository; they are not copied into the library archive. No API or optional backend was removed.
+`npm run build:lib` builds the API and workers without building the demo pages. `npm run build` also builds the demos. `npm pack` includes the compiled API and workers plus the README and API guides. Source, tests, screenshots and demo pages are kept in the repository and excluded from the library archive.

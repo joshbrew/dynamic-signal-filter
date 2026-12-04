@@ -61,4 +61,4 @@ source: {
 }
 ```
 
-No metadata is inferred from the waveform. The helper validates rates, units, storage and sample counts using the existing block checks. Its output works with the portable pipeline and both worker versions. The full recording API is unchanged.
+Supply metadata explicitly. The helper validates rates, units, storage and sample counts. Its output works with the portable pipeline and both worker versions.

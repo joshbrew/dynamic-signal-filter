@@ -1,4 +1,4 @@
-# Actual detection and filtering methods
+# Detection and filtering methods
 
 This project performs supervised matching of labeled signal intervals, followed by optional artifact filtering. Detection and reconstruction are separate operations.
 
@@ -68,9 +68,9 @@ Original readings are kept. Missing context, missing references, rejected calibr
 
 `export()` saves the shapes, feature averages/scales, lengths, settings and accepted cleanup weights. Loading that JSON skips training and starts with empty live history.
 
-### What runs DTW, WGSL and ONNX?
+### Use DTW, WebGPU and ONNX
 
-- **DTW:** only a direct call to the exported `dtwDistance()` function runs dynamic time warping. It aligns parts of two sequences at different speeds and returns their distance. No `fit`, `process`, `push` or demo step calls it. There is no `scan.method: 'dtw'` option.
+- **DTW:** call `dtwDistance()` directly to compare two sequences whose parts vary in duration. It returns their distance. Detection and cleanup use the methods selected in steps 4 and 6; DTW runs separately.
 - **WGSL:** the optional WebGPU matcher calculates NCC scores in step 4. The matching rule stays the same.
 - **ONNX:** the optional exported graph calculates the feature-centroid scores in step 4. It does not run labeling, window selection or artifact cleanup. The portable pipeline does not load ONNX Runtime automatically.
 
@@ -85,9 +85,9 @@ const comparison = dtwDistance([a], [b], { radiusSamples: 3 });
 console.log(comparison.distance); // lower means closer under this distance
 ```
 
-This returns a comparison only. It does not register a label or add DTW to the detector. Normalize channels first if their units or scales should carry equal weight.
+Normalize channels first if their units or scales should carry equal weight. Use the returned distance to compare or rank the supplied clips.
 
-## What each page runs
+## Demo configurations
 
 | Page | Detector | Cleanup |
 | --- | --- | --- |
@@ -105,7 +105,7 @@ Training uses only the supplied recordings and explicit event, artifact and back
 
 For each class, training stores a bounded set of waveform prototypes, one mean feature vector, and duration candidates. Feature scales are fitted across labeled training windows.
 
-Waveform prototypes use incremental similarity-based aggregation. This is not a neural network or converged k-means optimization. Every supplied example contributes, but examples may be averaged into the same prototype. Feature mode has one centroid per class even if waveform mode has multiple prototypes.
+Waveform prototypes use incremental similarity-based aggregation. Every supplied example contributes; similar examples may be averaged into the same prototype. Feature mode has one centroid per class even if waveform mode has multiple prototypes.
 
 Source: [model.ts](src/analysis/model.ts), [recording.ts](src/analysis/recording.ts).
 
@@ -141,7 +141,7 @@ distance_c = sqrt(mean(((f - mu_c) / s)²))
 score_c    = 1 / (1 + distance_c)
 ```
 
-This is scaled Euclidean distance to a class centroid. It is not a covariance/Mahalanobis classifier, XGBoost, a random forest or a neural network. The score transformation does not make it a probability. A single centroid can represent a multimodal class poorly; more labels do not guarantee improvement.
+This is scaled Euclidean distance to a class centroid. The score measures similarity, not probability. A single centroid can represent a multimodal class poorly; check results on separate test data.
 
 Multiple candidate durations and the scanner's threshold/comparison/overlap rules still apply. Physical-time features are computed separately from template phase normalization, preserving their physical frequency interpretation.
 
@@ -178,11 +178,11 @@ Both subtraction methods can remove genuine physiology that correlates with the 
 
 Source: [artifact-subtraction.ts](src/analysis/artifact-subtraction.ts), [artifact-fir.ts](src/analysis/artifact-fir.ts), [artifacts.ts](src/analysis/artifacts.ts).
 
-## DTW's exact scope
+## DTW parameters
 
-`dtwDistance` implements banded multichannel dynamic time warping with two-row storage. Optional recency weighting is an explicitly chosen exponential policy, not a claimed reproduction of the linked time-weighting paper.
+`dtwDistance` implements banded multichannel dynamic time warping with two-row storage. Use `radiusSamples` to limit alignment shifts and `maxCells` to cap computation. Optional `recencyDecay` applies exponential weighting so later positions contribute more strongly.
 
-It is an exported distance utility. Neither scanner method invokes it, and the demos do not use it for boundaries. Integrating it into candidate scoring would require an explicit scanner change, work bounds and evaluation. Its presence does not mean the current application uses DTW.
+Call it directly with one array per channel. It returns the total cost, normalized distance, path length and number of cells visited. The scanner supports `template` and `features`; DTW comparisons are separate calls.
 
 Source: [dtw.ts](src/analysis/dtw.ts), [scanner.ts](src/analysis/scanner.ts).
 

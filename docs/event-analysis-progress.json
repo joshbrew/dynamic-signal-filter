@@ -388,7 +388,7 @@
   },
   "methodInventory": {
     "date": "2026-12-03",
-    "readme": "What the workflow runs, and why",
+    "readme": "Detection workflow",
     "coverage": [
       "CPU NCC/tag defaults",
       "training/preprocessing/scoring/selection/live steps and reasons",
@@ -406,5 +406,10 @@
       "workers"
     ],
     "validation": "All 27 documented named exports resolve. Direct DTW example and README links checked; all 11 screenshots retained. Documentation only."
+  },
+  "userGuideEdit": {
+    "date": "2026-12-03",
+    "changes": "Removed conversational questions, implementation-history commentary and comparisons to previously discussed algorithms. README and method guide now describe steps, settings, use cases and direct utility calls.",
+    "validation": "Local links and heading anchors checked. Runnable example unchanged; 11 screenshots retained. Documentation only."
   }
 }

@@ -44,7 +44,7 @@ try {
 
 Expected result: a match at **15–17 seconds**, with **40 samples marked missing**. Use `type: 'event'` and `{ mode: 'tag' }` to find a pattern without removing it.
 
-Replace `samples(5)` and `samples(15)` with your own arrays and choose label times from your training data. `createSignalRecording` accepts plain arrays, `Float32Array` and `Float64Array`. It produces the existing recording format. Set the rate and unit to match your signal.
+Replace `samples(5)` and `samples(15)` with your own arrays and choose label times from your training data. `createSignalRecording` accepts plain arrays, `Float32Array` and `Float64Array`. It produces the standard recording format. Set the rate and unit to match your signal.
 
 ## Add a movement reference
 
@@ -102,7 +102,7 @@ Build the source package, then install its directory or its `npm pack` archive:
 npm install /path/to/dynamic-signal-filter
 ```
 
-The library archive contains the compiled API, workers and API docs. Demos, screenshots, tests and source stay in this repository. The full recording format, multiple clocks, advanced DSP, ONNX and WebGPU entry points remain available. There are no runtime package dependencies.
+The library archive contains the compiled API, workers and API docs. Demos, screenshots, tests and source are in this repository. The API supports multiple clocks, DSP, ONNX and WebGPU. There are no runtime package dependencies.
 
 ## Try the labeling app
 
@@ -119,11 +119,11 @@ Open **http://127.0.0.1:4175/**. Choose **Both + cleanup**:
 3. Click **2. Prepare labels**, then **Resume live**.
 4. Add more examples when needed. **Save prepared filter** downloads the trained filter.
 
-## What the workflow runs, and why
+## Detection workflow
 
 **Default:** NCC shape matching on the CPU, with `mode: 'tag'`. Cleanup runs only when you configure it and request `mode: 'filter'`.
 
-| Step | What runs | Why |
+| Step | Operation | Purpose |
 | --- | --- | --- |
 | Label | You mark each example's name, times and type: event, artifact or background. | Tell the model which patterns to find, clean or ignore. |
 | Train: `fit()` | Align selected channels, low-pass filter and apply configured preprocessing. Save representative shapes, feature averages and example lengths. | Compare signals on the same time grid and learn from your examples. Raw readings stay separate. |
@@ -149,11 +149,11 @@ Failed calibration or missing context leaves gaps or waiting sections. Detection
 
 ### Extra tools and optional backends
 
-These exports are available separately. The table says where the workflow uses them; importing a tool does not switch it on.
+Call these tools directly or select them through the settings shown below.
 
-| Tool | Runs in the normal workflow? | What it is for |
+| Tool | Workflow use | Use it to |
 | --- | --- | --- |
-| **DTW:** `dtwDistance()` | **No. Neither detector mode nor cleanup calls it.** | Compare two selected sequences when their rise, peak or fall take different amounts of time. DTW can stretch those parts separately. It returns a distance, not labels or filtered data. |
+| **DTW:** `dtwDistance()` | Direct call only; outside detection and cleanup. | Compare two selected sequences when their rise, peak or fall take different amounts of time. DTW can stretch those parts separately. It returns a distance. |
 | Motion checks: `correlateArtifactReference()`, `refineArtifactBoundaries()` | The BPM app calls them; the generic pipeline does not add those rules. | Check whether a candidate lines up with reference movement and adjust its bounds to the motion episode. |
 | Online adaptation: `createAdaptiveArtifactFilter()` | Used internally to train FIR weights; live updates are **off** in the prepared pipeline. | Build a separate filter that updates as samples arrive, with adaptation enabled explicitly. Use only when you can control which samples train it. |
 | Fixed filters: `createFilter()`, `filterPresets`, `SignalProcessor` | Configured `recipe.filters` run during detector preprocessing. Presets and `SignalProcessor` are not automatically applied. | Apply low/high/band-pass, notch, FIR, smoothing or RMS filters. `SignalProcessor` keeps filter state across native blocks. Presets are starting settings to inspect, not sensor-specific rules. |
@@ -166,20 +166,19 @@ These exports are available separately. The table says where the workflow uses t
 | ONNX: `exportEventOnnx()`, `createOnnxEventClassifier()` | Only when explicitly exported/loaded with an ONNX runtime. | Run the feature-centroid score calculation in an ONNX host. The graph does not include NCC, window selection or artifact cleanup. |
 | Browser/Node workers | Only when you create a worker handle. | Move the same pipeline off the UI or server thread. This changes where computation runs, not the matching method. |
 
-**Why isn't DTW the detector?** The implemented scanner uses NCC with whole-shape duration scaling, which can score many windows through correlation. The DTW export compares one pair of sequences at a time. Stream detection with DTW would need its own candidate scoring, work limits and evaluation; that integration is not implemented. There is no `scan.method: 'dtw'` switch.
+Signal utilities are exported from `dynamic-signal-filter`; DSP tools from `dynamic-signal-filter/processing`; GPU and ONNX tools from their `/webgpu` and `/onnx` entry points.
 
-Call the extras directly when needed:
+### Compare clips with DTW
+
+Pass one array per channel, in the same order and compatible units. DTW compares the two clips while allowing parts of the pattern to differ in duration. `radiusSamples` limits the allowed alignment shift; `maxCells` limits the amount of work. Normalize channels first if their scales should carry equal weight.
 
 ```js
 import { dtwDistance } from 'dynamic-signal-filter';
-import { detrend, welchSpectrum } from 'dynamic-signal-filter/processing';
-import { createWebGpuEventMatcher } from 'dynamic-signal-filter/webgpu';
-import { exportEventOnnx } from 'dynamic-signal-filter/onnx';
 
 const a = Float64Array.of(0, 1, 3, 1, 0);
 const b = Float64Array.of(0, 1, 2, 3, 2, 1, 0);
 const comparison = dtwDistance([a], [b], { radiusSamples: 3 });
-console.log(comparison.distance); // comparison only; does not alter the detector
+console.log(comparison.distance); // lower means a closer match
 ```
 
 ## Screenshots
